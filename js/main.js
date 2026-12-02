@@ -3,12 +3,11 @@
   const themeBtn = document.querySelector("[data-theme-toggle]");
   const navToggle = document.querySelector("[data-nav-toggle]");
   const nav = document.querySelector("[data-nav]");
-  const stored = localStorage.getItem("theme");
-  const preferred = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const stored = localStorage.getItem("gs-theme");
 
   function setTheme(theme) {
     root.setAttribute("data-theme", theme);
-    localStorage.setItem("theme", theme);
+    localStorage.setItem("gs-theme", theme);
     if (themeBtn) {
       const dark = theme === "dark";
       themeBtn.setAttribute("aria-pressed", String(dark));
@@ -16,7 +15,7 @@
     }
   }
 
-  setTheme(stored || preferred);
+  setTheme(stored || "dark");
 
   themeBtn?.addEventListener("click", function () {
     setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
@@ -105,7 +104,7 @@
     const message = String(data.get("message") || "").trim();
     const subject = encodeURIComponent("Portfolio enquiry from " + name);
     const body = encodeURIComponent(message + "\n\n— " + name + " (" + email + ")");
-    window.location.href = "mailto:gayana.senarathne@riskonnect.com?subject=" + subject + "&body=" + body;
+    window.location.href = "mailto:gayanaplive@gmail.com?subject=" + subject + "&body=" + body;
   });
 
   const year = document.querySelector("[data-year]");
